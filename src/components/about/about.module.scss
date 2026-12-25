@@ -1,0 +1,66 @@
+@use "../breakpoints.scss" as breakpoints;
+
+.hover {
+    color: var(--portfolio-accent, var(--brand-on-background-weak));
+    transition: var(--transition-micro-medium);
+
+    &:hover {
+        transform: translateX(var(--static-space-4));
+        color: var(--portfolio-heading, var(--brand-on-background-strong));
+    }
+}
+
+.marker {
+    background-color: currentColor;
+    opacity: 0.8;
+}
+
+@media (max-width: breakpoints.$s) {
+    .textAlign {
+        text-align: center;
+    }
+
+    .blockAlign {
+        align-self: center;
+    }
+}
+// Simple, horizontally arranged skill names; wrap naturally on smaller screens.
+.skillGrid {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: baseline;
+    gap: 14px 28px;
+    width: 100%;
+    list-style: none;
+    margin: 0 0 40px;
+    padding: 0;
+}
+
+.skillTile {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.skillLabel {
+    color: #d8cebc;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.skillDescription {
+    font-size: .85rem;
+    line-height: 1.4;
+}
+
+.roleSubtitle {
+    margin-top: 10px;
+}
+
+.sectionAnchor {
+    scroll-margin-top: 80px;
+}

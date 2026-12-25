@@ -1,0 +1,231 @@
+/* :root {
+  /*
+  /* Override default variables here */
+/*
+  --font-size-display-multiplier:   1;
+  --font-size-heading-multiplier:   1;
+  --font-size-body-multiplier:      1;
+  --font-size-label-multiplier:     1;
+
+  --line-height-display-multiplier: 1;
+  --line-height-heading-multiplier: 1;
+  --line-height-body-multiplier:    1;
+  --line-height-label-multiplier:   1;
+
+  --default-border:        var(--neutral-border-medium);
+
+  /*
+  /* Example setup for custom colors */
+/* Generate at: https://once-ui.com/customize */
+/*
+  --scheme-brand-100: #08002f;
+  --scheme-brand-200:  #04025c;
+  --scheme-brand-300:  #1f398e;
+  --scheme-brand-400:  #3856ae;
+  --scheme-brand-500:  #5071cc;
+  --scheme-brand-600:  #6f94f1;
+  --scheme-brand-700:  #8db3ff;
+  --scheme-brand-800:  #b2dbff;
+  --scheme-brand-900:  #bfe8ff;
+  --scheme-brand-1000: #ccf6ff;
+  --scheme-brand-1100: #d2fcff;
+  --scheme-brand-1200: #d2fcff;
+  --scheme-brand-600-10: rgba(111,148,241,0.1);
+  --scheme-brand-600-30: rgba(111,148,241,0.3);
+  --scheme-brand-600-50: rgba(111,148,241,0.5);
+
+  --scheme-accent-100:  #030b10;
+  --scheme-accent-200:  #0d181d;
+  --scheme-accent-300:  #364248;
+  --scheme-accent-400:  #505d64;
+  --scheme-accent-500:  #69777e;
+  --scheme-accent-600:  #8a989f;
+  --scheme-accent-700:  #a8b7bf;
+  --scheme-accent-800:  #c8d7df;
+  --scheme-accent-900:  #d5e4ec;
+  --scheme-accent-1000: #e2f1f9;
+  --scheme-accent-1100: #e9f8ff;
+  --scheme-accent-1200: #efffff;
+  --scheme-accent-600-10: rgba(138,152,159,0.1);
+  --scheme-accent-600-30: rgba(138,152,159,0.3);
+  --scheme-accent-600-50: rgba(138,152,159,0.5);
+
+  --scheme-neutral-100:  #020b10;
+  --scheme-neutral-200:  #0b181d;
+  --scheme-neutral-300:  #344248;
+  --scheme-neutral-400:  #4f5d64;
+  --scheme-neutral-500:  #68777e;
+  --scheme-neutral-600:  #89989f;
+  --scheme-neutral-700:  #a7b7be;
+  --scheme-neutral-800:  #c7d7df;
+  --scheme-neutral-900:  #d4e4ec;
+  --scheme-neutral-1000: #e1f2f9;
+  --scheme-neutral-1100: #e7f8ff;
+  --scheme-neutral-1200: #eeffff;
+  --scheme-neutral-600-10: rgba(137,152,159,0.1);
+  --scheme-neutral-600-30: rgba(137,152,159,0.3);
+  --scheme-neutral-600-50: rgba(137,152,159,0.5);
+  /*
+}*/
+
+/* Quantum Network in black and gold, fixed behind each route.
+   A gentle graphite veil around the content preserves text contrast. */
+html[data-theme="dark"] body {
+  isolation: isolate;
+  background-color: #08080A;
+}
+
+html[data-theme="dark"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #08080A;
+  background-image:
+    linear-gradient(90deg, rgba(8, 8, 10, .10), rgba(8, 8, 10, .44) 34%, rgba(8, 8, 10, .60) 67%, rgba(8, 8, 10, .20)),
+    linear-gradient(180deg, rgba(8, 8, 10, .06), rgba(8, 8, 10, .12) 55%, rgba(8, 8, 10, .38)),
+    url("/images/quantum-network-background.webp");
+  background-repeat: no-repeat;
+  background-position: center, center, right center;
+  background-size: cover;
+}
+
+@media (max-width: 640px) {
+  html[data-theme="dark"] body::before {
+    background-image:
+      linear-gradient(180deg, rgba(8, 8, 10, .66), rgba(8, 8, 10, .76) 35%, rgba(8, 8, 10, .86)),
+      url("/images/quantum-network-background.webp");
+    background-position: center, 77% center;
+  }
+}
+
+/* One gentle rise-and-fade per heading as it comes into view. */
+@media (prefers-reduced-motion: no-preference) {
+  main [data-heading-reveal="pending"] {
+    opacity: 0;
+  }
+
+  main [data-heading-reveal="visible"] {
+    animation: portfolio-heading-in 1100ms cubic-bezier(.18, .72, .26, 1) backwards;
+  }
+
+  main [data-heading-reveal]:focus-within {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  @keyframes portfolio-heading-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+
+/* Luxury Gold — champagne headings and warm gold accents on dark graphite. */
+html[data-theme="dark"] {
+  --portfolio-heading: #F5D58D;
+  --portfolio-subheading: #F1E8D6;
+  --portfolio-body: #E6EAF0;
+  --portfolio-muted: #B9C3CF;
+  --portfolio-accent: #EABF69;
+
+  --neutral-on-background-strong: var(--portfolio-body);
+  --neutral-on-background-medium: var(--portfolio-body);
+  --neutral-on-background-weak: var(--portfolio-muted);
+  --brand-on-background-strong: var(--portfolio-heading);
+  --brand-on-background-medium: var(--portfolio-accent);
+  --brand-on-background-weak: var(--portfolio-accent);
+  --accent-on-background-strong: var(--portfolio-subheading);
+  --accent-on-background-medium: var(--portfolio-accent);
+  --accent-on-background-weak: var(--portfolio-accent);
+  --brand-alpha-weak: rgba(234, 191, 105, .15);
+  --brand-alpha-medium: rgba(234, 191, 105, .30);
+  --brand-alpha-strong: rgba(234, 191, 105, .50);
+}
+
+html[data-theme="dark"] body {
+  color: var(--portfolio-body);
+}
+
+/* Smaller headings include the degree, job titles, and project names. */
+html[data-theme="dark"] main :is(h3, h4, h5, h6, .font-heading) {
+  color: var(--portfolio-subheading);
+}
+
+html[data-theme="dark"] main :is(h1, h2, .font-display) {
+  color: var(--portfolio-heading);
+}
+
+/* Link labels and icons are gold, independent of the button variant. */
+html[data-theme="dark"] :is(main, header, footer) a {
+  color: var(--portfolio-accent);
+}
+
+html[data-theme="dark"] :is(main, header, footer) a:hover {
+  color: var(--portfolio-heading);
+}
+
+html[data-theme="dark"] :is(main, header, footer) a:focus-visible {
+  outline: 2px solid var(--portfolio-accent);
+  outline-offset: 3px;
+}
+
+/* Two independent layers: the golden network is fixed, while only the
+   land point cloud rotates. The original background remains a fallback. */
+.quantum-globe-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  visibility: hidden;
+  background: #08080A url("/images/quantum-network-shell.webp") no-repeat right center / cover;
+}
+.quantum-globe-background[data-ready="true"] {
+  visibility: visible;
+}
+.quantum-globe-background canvas,
+.quantum-globe-background::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.quantum-globe-background::after {
+  content: "";
+  background:
+    linear-gradient(90deg, rgba(8, 8, 10, .10), rgba(8, 8, 10, .44) 34%, rgba(8, 8, 10, .60) 67%, rgba(8, 8, 10, .20)),
+    linear-gradient(180deg, rgba(8, 8, 10, .06), rgba(8, 8, 10, .12) 55%, rgba(8, 8, 10, .38));
+}
+@media (max-width: 640px) {
+  .quantum-globe-background {
+    background-position: 77% center;
+  }
+  .quantum-globe-background::after {
+    background: linear-gradient(180deg, rgba(8, 8, 10, .66), rgba(8, 8, 10, .76) 35%, rgba(8, 8, 10, .86));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quantum-globe-background[data-ready="true"] {
+    visibility: hidden;
+  }
+}
+
+/* Preserve the recognizable brand colors of the contact icons on dark mode.
+   The surrounding button labels and borders retain the Luxury Gold palette. */
+[data-social-brand="github"] svg {
+  color: #fff;
+}
+[data-social-brand="linkedin"] svg {
+  color: #0A66C2;
+  background-color: #fff;
+  border-radius: 2px;
+}
