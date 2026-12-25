@@ -101,7 +101,7 @@ export async function generateMetadata() {
       description: about.description,
       baseURL: baseURL,
       path: about.path,
-      image: "/images/og/home.jpg",
+      image: "/images/og/rejuana-portfolio.jpg",
     }),
     // Optional: verify the site in Google Search Console (see .env.example)
     ...(process.env.GOOGLE_SITE_VERIFICATION

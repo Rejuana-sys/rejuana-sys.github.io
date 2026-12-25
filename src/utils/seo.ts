@@ -60,7 +60,7 @@ export function articleMetadata({
     baseURL,
     path,
     type: "article",
-    image: image || "/images/og/home.jpg",
+    image: image || "/images/og/rejuana-portfolio.jpg",
     publishedTime: publishedAt,
     author: { name: person.name, url: baseURL },
     alternates: canonicalAlternates(path),

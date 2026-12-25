@@ -75,7 +75,7 @@ const footer: Footer = {
 
 const home: Home = {
   path: "/",
-  image: "/images/og/home.jpg",
+  image: "/images/og/rejuana-portfolio.jpg",
   label: "Home",
   title: `${person.name}'s Portfolio`,
   description: "Portfolio website showcasing my work in computer science and information security",
@@ -127,8 +127,8 @@ const home: Home = {
 const about: About = {
   path: "/",
   label: "About",
-  title: `About: ${person.name}`,
-  description: `Meet ${person.name}, ${person.role}`,
+  title: `${person.name} | Cybersecurity Portfolio`,
+  description: "Computer Science and Information Security student at John Jay College. Explore my cybersecurity projects, security labs, academic achievements, and experience.",
   tableOfContent: {
     display: true,
     subItems: false,
