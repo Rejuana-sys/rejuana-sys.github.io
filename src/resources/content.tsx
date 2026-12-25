@@ -298,8 +298,13 @@ const about: About = {
   },
   certificates: {
     display: true,
-    title: "Certificates",
+    title: "Certificates & Honors",
     entries: [
+      {
+        title: "Dean’s List",
+        issuer: "John Jay College of Criminal Justice (CUNY)",
+        description: "Recognition for academic excellence.",
+      },
       {
         title: "SHAPE (Summer High School Academic Program for Engineers)",
         issuer: "Columbia University",
